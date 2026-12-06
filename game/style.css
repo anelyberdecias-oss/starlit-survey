@@ -1,0 +1,213 @@
+/* Starlit Survey — the instrument-panel look: deep-space navy, survey-gold
+   accents, serif chart labels over a monospace-free, readable HUD. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #04060f;
+  color: #dfe8ff;
+  font-family: Georgia, 'Times New Roman', serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hud { pointer-events: none; }
+
+.hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 18px;
+  background: linear-gradient(180deg, rgba(5,8,22,0.88), rgba(5,8,22,0));
+}
+
+.brand {
+  font-size: 21px;
+  letter-spacing: 0.22em;
+  color: #ffe9a8;
+  font-weight: 700;
+}
+
+.brand span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: rgba(214,226,255,0.7);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.meters { display: flex; gap: 22px; align-items: center; }
+
+.meter { display: flex; align-items: center; gap: 7px; font-size: 15px; }
+
+.meter label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(214,226,255,0.66);
+}
+
+.meter b { color: #ffffff; font-size: 17px; }
+
+.meter .goal { color: rgba(214,226,255,0.55); font-size: 13px; }
+
+.meter .bar {
+  width: 92px;
+  height: 9px;
+  border: 1px solid rgba(139,233,255,0.5);
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(139,233,255,0.08);
+}
+
+.meter .bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #8be9ff;
+  transition: width 0.2s ease;
+}
+
+.hud-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 54px;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border: 1px solid rgba(255,233,168,0.45);
+  border-radius: 999px;
+  background: rgba(8,12,30,0.82);
+  color: #ffe9a8;
+  font-size: 15.5px;
+  white-space: nowrap;
+}
+
+.hud-log {
+  position: absolute;
+  top: 86px;
+  right: 14px;
+  width: 308px;
+  padding: 10px 13px 6px;
+  background: rgba(7,10,26,0.78);
+  border: 1px solid rgba(139,233,255,0.22);
+  border-radius: 10px;
+}
+
+.hud-log h2 {
+  margin: 0 0 7px;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  color: #8be9ff;
+  font-weight: 600;
+}
+
+.hud-log ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.hud-log li {
+  padding: 5px 0;
+  border-top: 1px solid rgba(214,226,255,0.09);
+  color: rgba(223,232,255,0.88);
+}
+
+.hud-log li:first-child { color: #ffffff; }
+
+.hud-log li.good { color: #b9f2c6; }
+.hud-log li.relic { color: #a8ffd6; }
+.hud-log li.scan { color: #ffe9a8; }
+.hud-log li.bad { color: #ffab91; }
+
+.hud-keys {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: rgba(214,226,255,0.6);
+}
+
+#hud-minimap {
+  position: absolute;
+  left: 14px;
+  top: 86px;
+  border: 1px solid rgba(139,233,255,0.22);
+  border-radius: 8px;
+}
+
+#veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(5,8,22,0.25), rgba(5,8,22,0.78));
+  cursor: pointer;
+}
+
+#veil.hidden { display: none; }
+
+.veil-card {
+  text-align: center;
+  padding: 34px 46px;
+  background: rgba(7,10,26,0.86);
+  border: 1px solid rgba(255,233,168,0.4);
+  border-radius: 16px;
+  max-width: 620px;
+}
+
+.veil-kicker {
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #8be9ff;
+  margin: 0 0 8px;
+}
+
+.veil-card h1 {
+  margin: 0 0 10px;
+  font-size: 44px;
+  letter-spacing: 0.12em;
+  color: #ffe9a8;
+}
+
+.veil-sub { margin: 0 0 20px; font-size: 16.5px; line-height: 1.55; color: rgba(223,232,255,0.92); }
+
+.veil-stats { display: flex; gap: 30px; justify-content: center; margin-bottom: 20px; }
+
+.veil-stats div { display: flex; flex-direction: column; }
+
+.veil-stats b { font-size: 25px; color: #ffffff; }
+
+.veil-stats span {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(214,226,255,0.6);
+}
+
+.veil-again { margin: 0; color: #a8ffd6; font-size: 14.5px; letter-spacing: 0.04em; }
